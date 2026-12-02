@@ -8,7 +8,11 @@ from app.config import config
 from app.models.event import Event
 from app.models.registration import Registration  # NOQA
 from app.models.user import User  # NOQA
+<<<<<<< HEAD
 
+=======
+from app.models.event import Event  # NOQA
+>>>>>>> c3471376c01d62eaf0b41dedf4f5408979ea1e0e
 
 sqlite_file_name = config.root_dir / "data/database.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
