@@ -9,3 +9,4 @@ class UserBase(SQLModel):
 
 class User(UserBase, table=True):
     username: str = Field(primary_key=True)
+
