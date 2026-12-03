@@ -9,13 +9,13 @@ from app.models.registration import Registration
 
 router=APIRouter(prefix="/events",tags=["events"])
 
-@router.get("/")
+@router.get("")
 def get_all_events(session: SessionDep) -> list[EventPublic]:
     """Eseguo una query che ritorna tutti gli eventi del nostro database"""
     events = session.exec(select(Event)).all()
     return events
 
-@router.post("/", status_code=201)
+@router.post("", status_code=201)
 def add_event(session: SessionDep, event: EventCreate) -> EventPublic:
     """event create valida automaticamente i dati del json"""
     db_event = Event.model_validate(event) #converte lo schema nel modello relazionale
@@ -85,7 +85,7 @@ def register_user_to_event(
     session.commit()
     return {"message": "User successfully registered to event"}
 
-@router.delete("/")
+@router.delete("")
 def delete_all_events(session: SessionDep):
     """cancello tutti gli eventi e le registrazioni associate senza filtri"""
     session.exec(delete(Registration))
